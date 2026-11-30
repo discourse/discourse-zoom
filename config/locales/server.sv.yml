@@ -5,3 +5,41 @@
 # https://translate.discourse.org/
 
 sv:
+  site_settings:
+    zoom_sdk_key: "SDK key eller Client ID (under fliken App Credentials)"
+    zoom_sdk_secret: "SDK secret eller Client secret (under fliken App Credentials)"
+    zoom_s2s_account_id: "Account ID för din Zoom Server-to-Server OAuth-app (under fliken App Credentials)."
+    zoom_s2s_client_id: "Client ID för din Zoom Server-to-Server OAuth-app (under fliken Credentials)."
+    zoom_s2s_client_secret: "Client Secret för din Zoom Server-to-Server OAuth-app (under fliken Credentials)."
+    s2s_oauth_token: "Server-to-Server OAuth-token. Fylls i automatiskt"
+    zoom_webhooks_secret_token: "Hemlig token för din Zoom Server-to-Server OAuth-apps Event Subscriptions (under fliken Feature). Används för att uppdatera händelsemetadata när ändringar görs i Zoom-gränssnittet."
+    zoom_host_title_override: "Ange namnet på ett anpassat användarfält vars värde ska visas i stället för användartiteln under värdens användarnamn. Om fältet lämnas tomt visas användartiteln som vanligt."
+    zoom_send_user_id: "Skicka användarens interna Discourse-ID till Zoom när hen ansluter till ett webbinarium. (valfritt)"
+    zoom_display_attendees: "Visa en lista över webbinariets deltagare."
+    zoom_join_x_mins_before_start: "Byt till knappen Gå med det angivna antalet minuter före webbinariets start. (0 innebär att knappen byts när webbinariet startar, oavsett starttiden)"
+    zoom_enable_sdk_fallback: "Visa en länk till Zoom om det inte går att ansluta till evenemanget (till exempel om Zooms Web SDK-tjänst är nere)."
+    zoom_use_join_url: "Låt knappen Gå med öppna anslutningsadressen från Zoom."
+    discourse_zoom_plugin_verbose_logging: "Aktivera detaljerad loggning för Zoom-insticksmodulen"
+    errors:
+      models:
+        webinar:
+          attributes:
+            zoom_id:
+              webinar_in_use: "Ett annat ämne är redan kopplat till det här webbinariet."
+  zoom_plugin_errors:
+    s2s_oauth_authorization: "OAuth-appen är inte behörig att göra den här begäran"
+    meeting_not_found: "Mötet hittades inte eller har upphört att gälla"
+    contact_system_admin: "Zoom-abonnemanget för den här webbplatsen måste omfatta Webinar-planen. <a href='%{base_url}/about'>Kontakta administratörerna</a> om du vill ha hjälp."
+  dashboard:
+    problem:
+      s2s_webinar_subscription: "Zoom-insticksmodul: Webinar-planen saknas. Du måste abonnera på Webinar-planen för att använda den här funktionen"
+  system_messages:
+    webinar_reminder:
+      title: "Kommande webbinarium"
+      subject_template: "Ett webbinarium börjar snart"
+      text_body_template: |
+        Hej,
+
+        Det här är ett automatiskt meddelande från %{site_name} för att informera dig om att ett webbinarium du är anmäld till snart börjar.
+
+        <%{url}>

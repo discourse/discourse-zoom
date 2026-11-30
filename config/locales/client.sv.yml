@@ -5,10 +5,62 @@
 # https://translate.discourse.org/
 
 sv:
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          discourse_zoom: "Discourse Zoom"
+  site_settings:
+    zoom_enabled: "Zoom-insticksmodulen är aktiverad"
+    zoom_send_reminder_minutes_before_webinar: "Hur många minuter före webbinariets start ska påminnelser skickas till deltagarna? Lämna tomt eller ange 0 om inga påminnelser ska skickas."
   js:
     zoom:
       remove: "Ta bort"
+      remove_webinar: "Ta bort webbinariet"
+      edit_webinar: "Redigera webbinarium"
+      add_webinar: "Lägg till webbinarium"
+      confirm_remove: "Är du säker på att du vill ta bort webbinariet?"
+      toggle_edit_webinar_button: "Redigera webbinarium"
       webinar_picker:
+        webinar_id: "Webbinarie-ID"
+        title: "Lägg till webbinarium"
         create: "Lägg till"
+        button: "Zoom-webbinarium"
+        clear: "Välj ett annat webbinarium"
       register: "Registrera"
+      registered: "Anmäld"
+      panelists: "Paneldeltagare"
+      attendees: "Deltagare"
+      no_user_webinars: "Du är inte anmäld till några webbinarier."
+      webinars_title: "Webbinarier"
+      select_panelist: "Användarnamn eller e-postadress"
+      add_panelist: "Lägg till paneldeltagare"
+      nonzoom_details: "Uppgifter om tidigare webbinarium"
+      host: "Värd"
+      select_host: "Användarnamn eller e-postadress"
+      title_date: "Titel och datum"
+      hosted_by: "Värd"
+      countdown_label: "Webbinariet börjar om"
+      days: "dagar"
       hours: "Timmar"
+      mins: "min"
+      secs: "sek"
+      no_panelists: "Det här webbinariet har inga paneldeltagare. Använd formuläret nedan för att lägga till en paneldeltagare."
+      no_panelists_preview: "Det här webbinariet har inga paneldeltagare. Du kan lägga till dem senare."
+      error: "Ett fel inträffade. Försök igen. "
+      join_sdk: "Gå med nu!"
+      cancel_registration: "Avbryt registreringen"
+      no_registration_required: 'Det här webbinariet är markerat med ”Registrering krävs”, vilket inte stöds just nu. Ändra webbinariets inställningar och försök igen.'
+      webinar_existing_topic: "Det här webbinariet är redan kopplat till ett ämne. Ämnes-ID: %{topic_id}"
+      webinar_ended: "Det här evenemanget har avslutats."
+      webinar_recording: "Lägg till inspelning av webbinarium"
+      webinar_recording_description: "Ange webbadressen till inspelningen av webbinariet. "
+      show_recording: "Spela upp igen"
+      add_to_google_calendar: "Lägg till i Google Kalender"
+      add_to_outlook: "Lägg till i Outlook"
+      add_to_calendar: "Lägg till i kalendern"
+      webinar_footnote: "Kan du inte delta? Anmäl dig ändå, så skickar vi en sammanfattning efteråt."
+      webinar_logged_in_users_only: "Anmälan till webbinariet är bara tillgänglig för inloggade användare."
+      add_past_webinar: "Lägg till tidigare webbinarium"
+      past_label: "Titel på tidigare webbinarium"
+      past_date: "Datum för tidigare webbinarium"
