@@ -22,7 +22,7 @@ end
 # Table name: webinar_users
 #
 #  id         :bigint           not null, primary key
+#  type       :integer
 #  user_id    :integer
 #  webinar_id :bigint
-#  type       :integer
 #

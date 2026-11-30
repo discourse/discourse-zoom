@@ -83,25 +83,25 @@ end
 # Table name: webinars
 #
 #  id                          :bigint           not null, primary key
-#  topic_id                    :integer
-#  zoom_id                     :string
-#  title                       :string
-#  starts_at                   :datetime
-#  ends_at                     :datetime
-#  duration                    :integer
-#  zoom_host_id                :string
-#  created_at                  :datetime         not null
-#  updated_at                  :datetime         not null
-#  host_video                  :boolean
-#  panelists_video             :boolean
 #  approval_type               :integer          default("no_registration"), not null
+#  duration                    :integer
+#  ends_at                     :datetime
 #  enforce_login               :boolean
-#  registrants_restrict_number :integer          default(0), not null
+#  host_video                  :boolean
+#  join_url                    :string
 #  meeting_authentication      :boolean
 #  on_demand                   :boolean
-#  join_url                    :string
+#  panelists_video             :boolean
 #  password                    :string
-#  status                      :integer          default("pending"), not null
-#  video_url                   :text
+#  registrants_restrict_number :integer          default(0), not null
 #  reminders_sent_at           :datetime
+#  starts_at                   :datetime
+#  status                      :integer          default("pending"), not null
+#  title                       :string
+#  video_url                   :text
+#  created_at                  :datetime         not null
+#  updated_at                  :datetime         not null
+#  topic_id                    :integer
+#  zoom_host_id                :string
+#  zoom_id                     :string
 #
