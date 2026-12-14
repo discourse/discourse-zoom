@@ -67,7 +67,9 @@ module Zoom
         authorization_invalid
       end
 
-      log("Zoom verbose log:\n API error = #{response.inspect}") if response.status != 200
+      if response.status != 200
+        log("Zoom verbose log:\n API error = #{response.status} #{response.body}")
+      end
 
       if response&.body.present?
         result = JSON.parse(response.body)
