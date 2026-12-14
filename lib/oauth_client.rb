@@ -41,14 +41,11 @@ module Zoom
 
     def send_request(method, body = nil)
       response =
-        Excon.send(
+        connection.run_request(
           method,
           "#{@api_url}#{@end_point}",
-          headers: {
-            Authorization: "Bearer #{@authorization}",
-            "Content-Type": "application/json",
-          },
-          body: body&.to_json,
+          body&.to_json,
+          { "Authorization" => "Bearer #{@authorization}", "Content-Type" => "application/json" },
         )
 
       if [400, 401].include?(response.status) && @tries < @max_tries
@@ -81,11 +78,15 @@ module Zoom
     end
 
     def parse_response_body(response)
-      response.body = JSON.parse(response.body, symbolize_names: true) if response.body.present?
+      response.env.body = JSON.parse(response.body, symbolize_names: true) if response.body.present?
       response
     end
 
     private
+
+    def connection
+      Faraday.new { |f| f.adapter FinalDestination::FaradayAdapter }
+    end
 
     def log(message)
       Rails.logger.warn(message) if SiteSetting.discourse_zoom_plugin_verbose_logging
@@ -100,15 +101,16 @@ module Zoom
       body = URI.encode_www_form(body)
 
       response =
-        Excon.post(
+        connection.post(
           "#{OAUT_URL}?#{body}",
-          headers: {
-            Authorization: "Basic  #{encoded_credentials}",
-            "Content-Type": "application/json",
+          nil,
+          {
+            "Authorization" => "Basic  #{encoded_credentials}",
+            "Content-Type" => "application/json",
           },
         )
 
-      response.body = JSON.parse(response.body, symbolize_names: true) if response.body.present?
+      parse_response_body(response)
 
       if response.status == 200 && response.body[:access_token].present?
         SiteSetting.s2s_oauth_token = response.body[:access_token]

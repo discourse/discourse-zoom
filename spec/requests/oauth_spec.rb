@@ -24,19 +24,16 @@ describe Zoom::OAuthClient do
         stub_request(:get, "#{Zoom::Client::API_URL}#{end_point}").with(
           headers: {
             Authorization: "Bearer #{valid_token}",
-            Host: "api.zoom.us",
           },
         ).to_return(body: ZoomApiStubs.get_webinar(user.id), status: 200)
         stub_request(:get, "#{Zoom::Client::API_URL}#{end_point}").with(
           headers: {
             Authorization: "Bearer #{invalid_token}",
-            Host: "api.zoom.us",
           },
         ).to_return(body: "", status: 400)
         stub_request(:get, "#{Zoom::Client::API_URL}#{end_point}").with(
           headers: {
             Authorization: "Bearer not_a_valid_token",
-            Host: "api.zoom.us",
           },
         ).to_return(body: ZoomApiStubs.get_webinar(user.id), status: 400)
       end
@@ -57,7 +54,6 @@ describe Zoom::OAuthClient do
               headers: {
                 Authorization: "Basic  Og==",
                 Content_Type: "application/json",
-                Host: "zoom.us",
               },
             ).to_return(
               body: { access_token: valid_token }.to_json,
@@ -83,7 +79,6 @@ describe Zoom::OAuthClient do
               headers: {
                 Authorization: "Basic  Og==",
                 Content_Type: "application/json",
-                Host: "zoom.us",
               },
             ).to_return(
               body: { access_token: "not_a_valid_token" }.to_json,

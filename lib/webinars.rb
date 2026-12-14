@@ -51,7 +51,7 @@ module Zoom
     end
 
     def remove_panelist(webinar:, user:)
-      panelists = zoom_client.panelists(webinar.zoom_id, true)[:body][:panelists]
+      panelists = zoom_client.panelists(webinar.zoom_id, true).body[:panelists]
       matching_panelist = panelists.detect { |panelist| panelist[:email] == user.email }
       return false unless matching_panelist
 
