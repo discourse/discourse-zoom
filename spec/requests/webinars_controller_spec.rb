@@ -399,7 +399,6 @@ describe Zoom::WebinarsController do
           headers: {
             "Authorization" => "Bearer Test_Token",
             "Content-Type" => "application/json",
-            "Host" => "api.zoom.us",
           },
         ).to_return(
           { status: 401, body: { "code" => 200, "message" => "Webinar plan is missing." }.to_json },
@@ -418,7 +417,6 @@ describe Zoom::WebinarsController do
           headers: {
             "Authorization" => "Basic  Og==",
             "Content-Type" => "application/json",
-            "Host" => "zoom.us",
           },
         ).to_return(
           {
@@ -441,7 +439,6 @@ describe Zoom::WebinarsController do
           headers: {
             "Authorization" => "Bearer token",
             "Content-Type" => "application/json",
-            "Host" => "api.zoom.us",
           },
         ).to_return(
           { status: 401, body: { "code" => 200, "message" => "Webinar plan is missing." }.to_json },
@@ -467,7 +464,6 @@ describe Zoom::WebinarsController do
           headers: {
             "Authorization" => "Bearer Test_Token",
             "Content-Type" => "application/json",
-            "Host" => "api.zoom.us",
           },
         ).to_return(
           {
@@ -492,7 +488,6 @@ describe Zoom::WebinarsController do
           headers: {
             "Authorization" => "Basic  Og==",
             "Content-Type" => "application/json",
-            "Host" => "zoom.us",
           },
         ).to_return(
           {
@@ -515,7 +510,6 @@ describe Zoom::WebinarsController do
           headers: {
             "Authorization" => "Bearer token",
             "Content-Type" => "application/json",
-            "Host" => "api.zoom.us",
           },
         ).to_return(
           {

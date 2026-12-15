@@ -15,6 +15,7 @@ describe Zoom::OAuthClient do
     body = URI.encode_www_form(body)
     body
   end
+
   before { SiteSetting.zoom_enabled = true }
 
   describe "#get_oauth" do
@@ -24,29 +25,29 @@ describe Zoom::OAuthClient do
         stub_request(:get, "#{Zoom::Client::API_URL}#{end_point}").with(
           headers: {
             Authorization: "Bearer #{valid_token}",
-            Host: "api.zoom.us",
           },
         ).to_return(body: ZoomApiStubs.get_webinar(user.id), status: 200)
         stub_request(:get, "#{Zoom::Client::API_URL}#{end_point}").with(
           headers: {
             Authorization: "Bearer #{invalid_token}",
-            Host: "api.zoom.us",
           },
         ).to_return(body: "", status: 400)
         stub_request(:get, "#{Zoom::Client::API_URL}#{end_point}").with(
           headers: {
             Authorization: "Bearer not_a_valid_token",
-            Host: "api.zoom.us",
           },
         ).to_return(body: ZoomApiStubs.get_webinar(user.id), status: 400)
       end
+
       describe "valid/present" do
         before { SiteSetting.s2s_oauth_token = valid_token }
+
         it "makes api calls" do
           response = described_class.new(Zoom::Client::API_URL, end_point).get
-          expect(response.status).to eq(200)
+          expect(response.code.to_i).to eq(200)
         end
       end
+
       describe "invalid/not present" do
         describe "uses valid account authorization" do
           before do
@@ -57,7 +58,6 @@ describe Zoom::OAuthClient do
               headers: {
                 Authorization: "Basic  Og==",
                 Content_Type: "application/json",
-                Host: "zoom.us",
               },
             ).to_return(
               body: { access_token: valid_token }.to_json,
@@ -67,10 +67,11 @@ describe Zoom::OAuthClient do
               status: 200,
             )
           end
+
           it "requests a new oauth_token" do
             SiteSetting.s2s_oauth_token = invalid_token
             response = described_class.new(Zoom::Client::API_URL, end_point).get
-            expect(response.status).to eq(200)
+            expect(response.code.to_i).to eq(200)
           end
         end
 
@@ -83,7 +84,6 @@ describe Zoom::OAuthClient do
               headers: {
                 Authorization: "Basic  Og==",
                 Content_Type: "application/json",
-                Host: "zoom.us",
               },
             ).to_return(
               body: { access_token: "not_a_valid_token" }.to_json,
@@ -93,6 +93,7 @@ describe Zoom::OAuthClient do
               status: 400,
             )
           end
+
           it "can't request a new oauth_token" do
             SiteSetting.s2s_oauth_token = "not_a_valid_token"
             expect { described_class.new(Zoom::Client::API_URL, end_point).get }.to raise_error(
