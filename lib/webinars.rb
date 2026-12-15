@@ -44,7 +44,7 @@ module Zoom
           "webinars/#{webinar.zoom_id}/panelists",
           panelists: [{ email: user.email, name: (user.name.presence || user.username) }],
         )
-      return false if response.status != 201
+      return false if response.code.to_i != 201
 
       WebinarUser.where(user: user, webinar: webinar).destroy_all
       WebinarUser.create!(user: user, webinar: webinar, type: :panelist)
@@ -57,7 +57,7 @@ module Zoom
 
       response =
         zoom_client.delete("webinars/#{webinar.zoom_id}/panelists/#{matching_panelist[:id]}")
-      return false if response.status != 204
+      return false if response.code.to_i != 204
 
       WebinarUser.where(user: user, webinar: webinar).destroy_all
     end

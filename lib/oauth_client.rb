@@ -40,19 +40,26 @@ module Zoom
     private
 
     def send_request(method, body = nil)
+      uri = URI("#{@api_url}#{@end_point}")
       response =
-        connection.run_request(
-          method,
-          "#{@api_url}#{@end_point}",
-          body&.to_json,
-          { "Authorization" => "Bearer #{@authorization}", "Content-Type" => "application/json" },
-        )
+        FinalDestination::HTTP.start(
+          uri.hostname,
+          uri.port,
+          use_ssl: uri.is_a?(URI::HTTPS),
+        ) do |http|
+          http.send_request(
+            method.to_s.upcase,
+            uri.request_uri,
+            body&.to_json,
+            { "Authorization" => "Bearer #{@authorization}", "Content-Type" => "application/json" },
+          )
+        end
 
-      if [400, 401].include?(response.status) && @tries < @max_tries
+      if [400, 401].include?(response.code.to_i) && @tries < @max_tries
         get_oauth
         response = send_request(method, body)
-      elsif [400, 401].include?(response.status) && @tries == @max_tries
-        self.parse_response_body(response)
+      elsif [400, 401].include?(response.code.to_i) && @tries == @max_tries
+        response = parse_response_body(response)
         # This code 200 is a code sent by Zoom not the request status
         if response&.body&.dig(:code) == 200
           ProblemCheckTracker["s2s_webinar_subscription"].problem!(
@@ -67,28 +74,23 @@ module Zoom
         authorization_invalid
       end
 
-      if response.status != 200
-        log("Zoom verbose log:\n API error = #{response.status} #{response.body}")
-      end
+      log("Zoom verbose log:\n API error = HTTP #{response.code}") if response.code.to_i != 200
 
       if response&.body.present?
         result = JSON.parse(response.body)
-        meeting_not_found if (response.status) == 404 && result["code"] == 3001
-        log("Zoom verbose log:\n API result = #{result.inspect}")
+        meeting_not_found if (response.code.to_i) == 404 && result["code"] == 3001
+        log("Zoom verbose log:\n API status = #{response.code.to_i}")
       end
       response
     end
 
     def parse_response_body(response)
-      response.env.body = JSON.parse(response.body, symbolize_names: true) if response.body.present?
+      return response if response.body.blank?
+      response.body = JSON.parse(response.body, symbolize_names: true)
       response
     end
 
     private
-
-    def connection
-      Faraday.new { |f| f.adapter FinalDestination::FaradayAdapter }
-    end
 
     def log(message)
       Rails.logger.warn(message) if SiteSetting.discourse_zoom_plugin_verbose_logging
@@ -103,8 +105,8 @@ module Zoom
       body = URI.encode_www_form(body)
 
       response =
-        connection.post(
-          "#{OAUT_URL}?#{body}",
+        FinalDestination::HTTP.post(
+          URI("#{OAUT_URL}?#{body}"),
           nil,
           {
             "Authorization" => "Basic  #{encoded_credentials}",
@@ -112,9 +114,9 @@ module Zoom
           },
         )
 
-      parse_response_body(response)
+      response = parse_response_body(response)
 
-      if response.status == 200 && response.body[:access_token].present?
+      if response.code.to_i == 200 && response.body[:access_token].present?
         SiteSetting.s2s_oauth_token = response.body[:access_token]
         @authorization = response.body[:access_token]
       end
