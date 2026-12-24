@@ -37,6 +37,7 @@ describe Webinar do
       webinar.webinar_users.create(user: third_user, type: :host)
       webinar.webinar_users.create(user: fourth_user, type: :attendee)
     end
+
     describe "#attendees" do
       it "gets attendees" do
         attendees = webinar.attendees
@@ -45,6 +46,7 @@ describe Webinar do
         expect(attendees.include? fourth_user).to eq(true)
       end
     end
+
     describe "#panelists" do
       it "gets panelists" do
         panelists = webinar.panelists
@@ -52,6 +54,7 @@ describe Webinar do
         expect(panelists.first).to eq(second_user)
       end
     end
+
     describe "#host" do
       it "gets host" do
         expect(webinar.host).to eq(third_user)

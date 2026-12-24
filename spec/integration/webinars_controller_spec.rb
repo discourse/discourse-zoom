@@ -253,7 +253,7 @@ describe Zoom::WebinarsController do
     end
   end
 
-  describe "#destroy" do
+  describe "#destroy when managing the topic" do
     it "requires the user to be logged in" do
       delete("/zoom/webinars/#{webinar.id}.json")
       expect(response.status).to eq(403)
@@ -279,6 +279,7 @@ describe Zoom::WebinarsController do
     let(:other_topic) { Fabricate(:topic, user: user) }
     let(:yet_another_topic) { Fabricate(:topic, user: user) }
     let(:zoom_id) { "123" }
+
     before { Webinar.where(zoom_id: zoom_id).destroy_all }
 
     describe "zoom events" do
@@ -296,6 +297,7 @@ describe Zoom::WebinarsController do
           body: { panelists: [{ id: "123", email: user.email }] }.to_json,
         )
       end
+
       it "requires the user to be logged in" do
         put("/zoom/t/#{other_topic.id}/webinars/#{zoom_id}.json")
         expect(response.status).to eq(403)
@@ -348,6 +350,7 @@ describe Zoom::WebinarsController do
 
   describe "#set_video_url" do
     let(:video_url) { "hello.mp4" }
+
     it "requires the user to be logged in" do
       put("/zoom/webinars/#{webinar.id}/video_url.json", params: { video_url: video_url })
       expect(response.status).to eq(403)
@@ -446,6 +449,7 @@ describe Zoom::WebinarsController do
 
         sign_in(user)
       end
+
       it "creates problem check error" do
         get "/zoom/webinars/#{webinar.id}/preview.json"
 

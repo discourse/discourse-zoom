@@ -17,7 +17,8 @@ RSpec.describe Zoom::SendWebinarReminders do
     needs_reminding.webinar_users.create(user: user_2, type: :attendee)
     no_reminder.webinar_users.create(user: user_1, type: :attendee)
   end
-  describe "with zoom_send_reminder_minutes_before_webinar set to 0" do
+
+  describe "with zoom_send_reminder_minutes_before_webinar blank" do
     before { SiteSetting.zoom_send_reminder_minutes_before_webinar = "" }
 
     it "does not send reminders" do
@@ -45,6 +46,7 @@ RSpec.describe Zoom::SendWebinarReminders do
 
   describe "with zoom_send_reminder_minutes_before_webinar set to 30 minutes" do
     before { SiteSetting.zoom_send_reminder_minutes_before_webinar = "30" }
+
     it "sends reminders for upcoming webinars" do
       expect(needs_reminding.reload.reminders_sent_at).to eq(nil)
       SystemMessage
