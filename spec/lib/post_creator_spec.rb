@@ -14,7 +14,7 @@ describe PostCreator do
   end
 
   describe "creating a topic with webinar" do
-    it "works" do
+    it "links the webinar to the topic" do
       stub_request(:get, "https://api.zoom.us/v2/webinars/#{zoom_id}").to_return(
         status: 201,
         body: ZoomApiStubs.get_webinar(zoom_id),

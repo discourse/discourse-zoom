@@ -33,10 +33,12 @@ describe Zoom::WebhooksController do
       event: "webinar.participant_joined",
     }
   end
+
   before { SiteSetting.zoom_enabled = true }
 
   describe "mismatched zoom authorization token" do
     before { SiteSetting.zoom_webhooks_secret_token = "" }
+
     it "errors for webinar_registration_created" do
       post "/zoom/webhooks/webinars.json",
            params: {
@@ -52,6 +54,7 @@ describe Zoom::WebhooksController do
 
   describe "valid zoom authorization token" do
     before { SiteSetting.zoom_webhooks_secret_token = "not_a_secret" }
+
     it "webinar_registration_created" do
       post "/zoom/webhooks/webinars.json",
            params: {
